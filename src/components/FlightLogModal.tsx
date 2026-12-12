@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { FlightRecord, getRankTitle } from '../data/quotes';
-import { PorcoAvatar } from './PorcoAvatar';
+import { PilotAvatar } from './PilotAvatar';
 import { X, Trophy, Coins, Compass, Trash2, Calendar } from 'lucide-react';
 
 interface FlightLogModalProps {
@@ -14,7 +14,7 @@ export const FlightLogModal: React.FC<FlightLogModalProps> = ({ isOpen, onClose 
   useEffect(() => {
     if (isOpen) {
       try {
-        const stored = JSON.parse(localStorage.getItem('porco_flight_logs') || '[]');
+        const stored = JSON.parse((localStorage.getItem('petrel_flight_logs') ?? localStorage.getItem('porco_flight_logs')) || '[]');
         setLogs(stored);
       } catch {
         setLogs([]);
@@ -24,7 +24,7 @@ export const FlightLogModal: React.FC<FlightLogModalProps> = ({ isOpen, onClose 
 
   const handleClearLogs = () => {
     if (window.confirm('確定要清除所有飛行日誌與歷史紀錄嗎？')) {
-      localStorage.removeItem('porco_flight_logs');
+      localStorage.removeItem('petrel_flight_logs'); localStorage.removeItem('porco_flight_logs');
       setLogs([]);
     }
   };
@@ -43,11 +43,11 @@ export const FlightLogModal: React.FC<FlightLogModalProps> = ({ isOpen, onClose 
         <div className="flex items-center justify-between pb-4 border-b border-amber-900/40">
           <div className="flex items-center gap-3">
             <div className="p-1 rounded-xl bg-gradient-to-br from-[#4a2215] to-[#1a0a05] border border-amber-400/40 shadow-sm">
-              <PorcoAvatar size={38} mood="normal" showBadge={false} />
+              <PilotAvatar size={38} mood="normal" showBadge={false} />
             </div>
             <div>
               <h2 className="text-xl font-bold font-display text-amber-100 flex items-center gap-1.5">
-                亞德里海飛行日誌
+                珊瑚灣飛行日誌
               </h2>
               <span className="text-[11px] text-amber-300/70 font-sans-hud">
                 波爾哥·羅素的個人航空航跡紀錄
@@ -105,7 +105,7 @@ export const FlightLogModal: React.FC<FlightLogModalProps> = ({ isOpen, onClose 
         <div className="flex-1 overflow-y-auto pr-1 space-y-2 mb-4">
           {logs.length === 0 ? (
             <div className="text-center py-8 text-amber-200/50 text-sm">
-              尚無飛行紀錄。發動引擎起飛，將你的航跡銘刻在亞德里海吧！
+              尚無飛行紀錄。發動引擎起飛，將你的航跡銘刻在珊瑚灣吧！
             </div>
           ) : (
             logs.map((record, index) => {

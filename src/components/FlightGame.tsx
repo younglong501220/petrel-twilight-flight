@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import * as THREE from 'three';
 import confetti from 'canvas-confetti';
 import { soundEngine } from '../services/soundEngine';
-import { PORCO_QUOTES, getRankTitle, FlightRecord } from '../data/quotes';
+import { PILOT_QUOTES, getRankTitle, FlightRecord } from '../data/quotes';
 import { 
   PilotProfile, 
   loadPilotProfile, 
@@ -15,7 +15,7 @@ import {
   WEATHER_PRESETS, 
   WEATHER_CYCLE 
 } from '../data/weather';
-import { PorcoAvatar } from './PorcoAvatar';
+import { PilotAvatar } from './PilotAvatar';
 import { 
   Volume2, 
   VolumeX, 
@@ -82,7 +82,7 @@ export const FlightGame: React.FC<FlightGameProps> = ({
   const [distance, setDistance] = useState<number>(0);
   const [bounties, setBounties] = useState<number>(0);
   const [bestDistance, setBestDistance] = useState<number>(() => {
-    return parseInt(localStorage.getItem('porco_best_distance') || '0', 10);
+    return parseInt((localStorage.getItem('petrel_best_distance') ?? localStorage.getItem('porco_best_distance')) || '0', 10);
   });
   const [speedKnots, setSpeedKnots] = useState<number>(140);
   const [altitude, setAltitude] = useState<number>(1200);
@@ -258,13 +258,13 @@ export const FlightGame: React.FC<FlightGameProps> = ({
     };
 
     try {
-      const existing = JSON.parse(localStorage.getItem('porco_flight_logs') || '[]');
+      const existing = JSON.parse((localStorage.getItem('petrel_flight_logs') ?? localStorage.getItem('porco_flight_logs')) || '[]');
       const updated = [newRecord, ...existing].slice(0, 10);
-      localStorage.setItem('porco_flight_logs', JSON.stringify(updated));
+      localStorage.setItem('petrel_flight_logs', JSON.stringify(updated));
 
-      const prevBest = parseInt(localStorage.getItem('porco_best_distance') || '0', 10);
+      const prevBest = parseInt((localStorage.getItem('petrel_best_distance') ?? localStorage.getItem('porco_best_distance')) || '0', 10);
       if (finalDist > prevBest) {
-        localStorage.setItem('porco_best_distance', finalDist.toString());
+        localStorage.setItem('petrel_best_distance', finalDist.toString());
         setBestDistance(finalDist);
         confetti({
           particleCount: 90,
@@ -301,7 +301,7 @@ export const FlightGame: React.FC<FlightGameProps> = ({
     saveFlightLog(finalDist, finalCoins);
 
     // Pick random quote
-    const randQuoteIdx = Math.floor(Math.random() * PORCO_QUOTES.length);
+    const randQuoteIdx = Math.floor(Math.random() * PILOT_QUOTES.length);
     setCurrentQuoteIndex(randQuoteIdx);
     setIsGameOver(true);
   }, [saveFlightLog]);
@@ -389,7 +389,7 @@ export const FlightGame: React.FC<FlightGameProps> = ({
   const handleShareScore = useCallback(() => {
     const finalDist = Math.floor(gameStateRef.current.flightDistance);
     const rank = getRankTitle(finalDist);
-    const shareText = `【紅豬：亞德里海的黃昏飛行】\n我駕駛著薩伏亞 S.21 飛行艇在黃昏峽谷中巡航了 ${finalDist} 浬，斬獲了 ${gameStateRef.current.bountiesCollected} 枚懸賞金幣！\n榮獲頭銜：『${rank.title}』\n「不能飛的豬，就只是普通的豬而已。」快來挑戰吧！`;
+    const shareText = `【海燕號：珊瑚灣的黃昏飛行】\n我駕駛著海燕號飛行艇在黃昏峽谷中巡航了 ${finalDist} 浬，斬獲了 ${gameStateRef.current.bountiesCollected} 枚懸賞金幣！\n榮獲頭銜：『${rank.title}』\n「不能飛的豬，就只是普通的豬而已。」快來挑戰吧！`;
 
     if (navigator.clipboard) {
       navigator.clipboard.writeText(shareText).then(() => {
@@ -476,12 +476,12 @@ export const FlightGame: React.FC<FlightGameProps> = ({
     seaMesh.position.y = SEA_LEVEL;
     scene.add(seaMesh);
 
-    // 7. Savoia S.21 Seaplane Model Creation
+    // 7. Petrel seaplane model creation
     const planeGroup = new THREE.Group();
 
     // Materials
     const redMat = new THREE.MeshStandardMaterial({
-      color: 0xc91a1a,
+      color: 0x1f8a70, // teal-green "Petrel" livery
       roughness: 0.32,
       metalness: 0.25,
     });
@@ -504,23 +504,23 @@ export const FlightGame: React.FC<FlightGameProps> = ({
       metalness: 0.7,
     });
     const skinMat = new THREE.MeshStandardMaterial({
-      color: 0xf8a5b8, // Rosy pig snout & face
+      color: 0x8b5a3c, // otter fur
       roughness: 0.5,
     });
     const capMat = new THREE.MeshStandardMaterial({
-      color: 0x3d2314, // Rich vintage leather flight helmet
+      color: 0x2f6b4f, // green leather flight cap
       roughness: 0.65,
     });
     const earInnerMat = new THREE.MeshStandardMaterial({
-      color: 0xf06292,
+      color: 0x4a3020,
       roughness: 0.6,
     });
-    const mustacheMat = new THREE.MeshStandardMaterial({
-      color: 0x211209,
+    const muzzleMat = new THREE.MeshStandardMaterial({
+      color: 0xf3e3c8, // cream muzzle
       roughness: 0.8,
     });
     const scarfMat = new THREE.MeshStandardMaterial({
-      color: 0xffffff,
+      color: 0xf97316,
       roughness: 0.4,
       side: THREE.DoubleSide,
     });
@@ -544,7 +544,7 @@ export const FlightGame: React.FC<FlightGameProps> = ({
     windshield.position.set(0.18, 0.46, 0);
     planeGroup.add(windshield);
 
-    // Pilot: Porco Rosso (High-detail 3D Figure)
+    // Pilot: Otto the otter (3D figure)
     const pilotGroup = new THREE.Group();
 
     // 1. Aviator cap head
@@ -562,62 +562,58 @@ export const FlightGame: React.FC<FlightGameProps> = ({
     pilotGroup.add(leftFlap);
     pilotGroup.add(rightFlap);
 
-    // 3. Pig Ears poking through cap
-    const earGeo = new THREE.ConeGeometry(0.09, 0.18, 6);
+    // 3. Round otter ears on the sides of the cap
+    const earGeo = new THREE.SphereGeometry(0.07, 10, 10);
     const leftEar = new THREE.Mesh(earGeo, skinMat);
-    leftEar.position.set(-0.06, 0.28, 0.16);
-    leftEar.rotation.z = -0.4;
-    leftEar.rotation.x = 0.5;
+    leftEar.position.set(-0.04, 0.24, 0.2);
     const rightEar = leftEar.clone();
-    rightEar.position.set(-0.06, 0.28, -0.16);
-    rightEar.rotation.x = -0.5;
+    rightEar.position.set(-0.04, 0.24, -0.2);
     pilotGroup.add(leftEar);
     pilotGroup.add(rightEar);
-
-    // Ear inner pink
-    const innerEarGeo = new THREE.ConeGeometry(0.05, 0.13, 6);
+    const innerEarGeo = new THREE.SphereGeometry(0.035, 8, 8);
     const leftInnerEar = new THREE.Mesh(innerEarGeo, earInnerMat);
-    leftInnerEar.position.set(-0.05, 0.28, 0.15);
-    leftInnerEar.rotation.copy(leftEar.rotation);
+    leftInnerEar.position.set(-0.01, 0.24, 0.24);
     const rightInnerEar = leftInnerEar.clone();
-    rightInnerEar.position.set(-0.05, 0.28, -0.15);
-    rightInnerEar.rotation.copy(rightEar.rotation);
+    rightInnerEar.position.set(-0.01, 0.24, -0.24);
     pilotGroup.add(leftInnerEar);
     pilotGroup.add(rightInnerEar);
 
-    // 4. Pig Snout (Porco's signature nose)
-    const snoutGeo = new THREE.CylinderGeometry(0.12, 0.12, 0.14, 14);
-    snoutGeo.rotateZ(Math.PI / 2);
-    const snout = new THREE.Mesh(snoutGeo, skinMat);
-    snout.position.set(0.22, 0.08, 0);
-    pilotGroup.add(snout);
+    // 4. Furry face front and cream muzzle with a dark nose
+    const faceGeo = new THREE.SphereGeometry(0.2, 12, 12);
+    const face = new THREE.Mesh(faceGeo, skinMat);
+    face.position.set(0.1, 0.06, 0);
+    pilotGroup.add(face);
+    const muzzleGeo = new THREE.SphereGeometry(0.11, 12, 12);
+    const muzzle = new THREE.Mesh(muzzleGeo, muzzleMat);
+    muzzle.scale.set(0.8, 0.7, 1.1);
+    muzzle.position.set(0.26, 0.02, 0);
+    pilotGroup.add(muzzle);
+    const noseGeo = new THREE.SphereGeometry(0.04, 8, 8);
+    const nose = new THREE.Mesh(noseGeo, new THREE.MeshBasicMaterial({ color: 0x2b1d14 }));
+    nose.position.set(0.34, 0.06, 0);
+    pilotGroup.add(nose);
 
-    // Nostrils
-    const nostrilGeo = new THREE.SphereGeometry(0.028, 8, 8);
-    const nostrilMat = new THREE.MeshBasicMaterial({ color: 0x4a1525 });
-    const leftNostril = new THREE.Mesh(nostrilGeo, nostrilMat);
-    leftNostril.position.set(0.29, 0.08, 0.04);
-    const rightNostril = leftNostril.clone();
-    rightNostril.position.set(0.29, 0.08, -0.04);
-    pilotGroup.add(leftNostril);
-    pilotGroup.add(rightNostril);
+    // 5. Whiskers
+    const whiskerMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
+    const whiskerGeo = new THREE.CylinderGeometry(0.006, 0.006, 0.22, 4);
+    whiskerGeo.rotateX(Math.PI / 2);
+    [0.1, -0.1].forEach((side) => {
+      [0.0, 0.04].forEach((dy) => {
+        const wsk = new THREE.Mesh(whiskerGeo, whiskerMat);
+        wsk.position.set(0.3, 0.0 + dy, side * 1.3);
+        wsk.rotation.y = side > 0 ? 0.3 : -0.3;
+        pilotGroup.add(wsk);
+      });
+    });
 
-    // 5. Signature Thick Handlebar Mustache
-    const stacheGeo = new THREE.TorusGeometry(0.09, 0.035, 8, 12, Math.PI);
-    const mustache = new THREE.Mesh(stacheGeo, mustacheMat);
-    mustache.rotation.z = Math.PI / 2;
-    mustache.rotation.y = -Math.PI / 2;
-    mustache.position.set(0.24, 0.02, 0);
-    pilotGroup.add(mustache);
-
-    // 6. Round Brass Aviator Flight Goggles / Sunglasses
+    // 6. Brass flight goggles with clear lenses
     const goggleFrameMat = new THREE.MeshStandardMaterial({
       color: 0xd4af37,
       metalness: 0.85,
       roughness: 0.2,
     });
     const goggleLensMat = new THREE.MeshStandardMaterial({
-      color: 0x050a10,
+      color: 0xbae6fd,
       metalness: 0.9,
       roughness: 0.1,
     });
@@ -647,7 +643,7 @@ export const FlightGame: React.FC<FlightGameProps> = ({
     strap.position.set(0, 0.16, 0);
     pilotGroup.add(strap);
 
-    // 7. White Silk Aviator Scarf trailing in the wind
+    // 7. Orange aviator scarf trailing in the wind
     const scarfGeo = new THREE.PlaneGeometry(0.9, 0.22, 6, 2);
     const pilotScarf = new THREE.Mesh(scarfGeo, scarfMat);
     pilotScarf.position.set(-0.55, 0.02, 0.05);
@@ -1094,7 +1090,7 @@ export const FlightGame: React.FC<FlightGameProps> = ({
         propellerMesh.rotation.x += (isThrusting ? 56.0 : 36.0) * deltaTime;
       }
 
-      // Porco's trailing white aviator scarf wind fluttering animation
+      // Otto's trailing scarf fluttering animation
       if (threeRef.current.pilotScarfMesh) {
         const flapFreq = 16.0 + (gameStateRef.current.gameSpeed * 0.8);
         threeRef.current.pilotScarfMesh.rotation.z = Math.sin(elapsedTime * flapFreq) * 0.18 - 0.05;
@@ -1372,7 +1368,7 @@ export const FlightGame: React.FC<FlightGameProps> = ({
   };
 
   const currentRank = getRankTitle(distance);
-  const quote = PORCO_QUOTES[currentQuoteIndex];
+  const quote = PILOT_QUOTES[currentQuoteIndex];
   const weatherConfig = WEATHER_PRESETS[currentWeather];
 
   return (
@@ -1412,15 +1408,15 @@ export const FlightGame: React.FC<FlightGameProps> = ({
 
       {/* Top Floating Vintage Aviation HUD */}
       <header className="absolute top-4 left-0 right-0 z-20 px-3 md:px-8 flex items-center justify-between pointer-events-none">
-        {/* Left: Porco Portrait, Brand Wordmark & Health Durability Bar */}
+        {/* Left: pilot portrait, wordmark & health bar */}
         <div className="flex items-center gap-2.5 md:gap-3 pointer-events-auto">
-          {/* Animated Porco Rosso Pilot Portrait */}
+          {/* Animated pilot portrait */}
           <div 
             onClick={onOpenSkills}
             className="cursor-pointer group relative p-1 rounded-2xl bg-gradient-to-b from-[#3d1e13] to-[#221008] border-2 border-amber-500/40 hover:border-amber-400 shadow-xl transition-transform hover:scale-105 active:scale-95"
             title="點擊查看飛行員波爾哥與機體改裝"
           >
-            <PorcoAvatar size={46} mood={health <= 35 ? 'injured' : 'normal'} showBadge={true} />
+            <PilotAvatar size={46} mood={health <= 35 ? 'injured' : 'normal'} showBadge={true} />
             <div className="absolute -bottom-1 -left-1 bg-red-700 text-white font-mono font-bold text-[9px] px-1.5 py-0.2 rounded-full border border-amber-300">
               Lv.{pilotProfile.level}
             </div>
@@ -1429,7 +1425,7 @@ export const FlightGame: React.FC<FlightGameProps> = ({
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
               <h1 className="text-base md:text-xl font-bold tracking-wider text-amber-100 font-cinzel drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-                PORCO ROSSO
+                PETREL · OTTO
               </h1>
               {/* Weather Status Tag */}
               <span className={`text-[10px] px-2 py-0.5 rounded-full border ${weatherConfig.badgeClass} font-sans-hud hidden sm:inline-flex items-center gap-1`}>
@@ -1543,8 +1539,8 @@ export const FlightGame: React.FC<FlightGameProps> = ({
           <button
             onClick={onOpenAbout}
             className="p-2 rounded-lg bg-[#25120c]/75 backdrop-blur-md border border-amber-500/25 text-amber-100 hover:text-white hover:bg-[#381a11]/80 transition-colors shadow-md"
-            title="關於薩伏亞 S.21"
-            aria-label="關於薩伏亞 S.21"
+            title="關於海燕號"
+            aria-label="關於海燕號"
           >
             <Info className="w-4 h-4 text-amber-300" />
           </button>
@@ -1626,25 +1622,25 @@ export const FlightGame: React.FC<FlightGameProps> = ({
       {!isPlaying && (
         <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 no-game-input">
           <div className="relative max-w-lg w-full bg-gradient-to-b from-[#2b170e] to-[#1c0f0a] border-2 border-[#b84332] rounded-2xl p-6 md:p-8 text-center shadow-2xl text-amber-50">
-            {/* Porco Rosso Hero Portrait */}
+            {/* Pilot hero portrait */}
             <div className="flex justify-center mb-3">
               <div className="p-2 rounded-3xl bg-gradient-to-br from-[#4a2215] to-[#1a0a05] border-2 border-amber-400/60 shadow-2xl animate-float-gentle">
-                <PorcoAvatar size={82} mood="normal" showBadge={true} />
+                <PilotAvatar size={82} mood="normal" showBadge={true} />
               </div>
             </div>
 
             <div className="text-xs uppercase tracking-widest text-amber-400 font-medium mb-1">
-              Studio Ghibli Tribute · 1929 亞德里亞海
+              Original Flight Adventure · 珊瑚灣
             </div>
 
             <h2 className="text-2xl md:text-3xl font-extrabold text-[#f6ecd9] tracking-wider mb-2 font-display">
-              紅豬：亞德里海的黃昏飛行
+              海燕號：珊瑚灣的黃昏飛行
             </h2>
             <div className="w-16 h-0.5 bg-[#b84332] mx-auto mb-4" />
 
             <p className="text-sm md:text-base text-amber-100/90 leading-relaxed mb-6 font-display">
               『即使世界充滿狂瀾，藍天與大海永遠屬於真正的飛行家。』<br/>
-              駕駛紅色飛行艇「薩伏亞 S.21」，在動態變換的晴空、落霞與迷霧中巡航，收集空賊遺落的金色懸賞幣！
+              駕駛青綠色飛行艇「海燕號」，在動態變換的晴空、落霞與迷霧中巡航，收集海盜遺落的金色懸賞幣！
             </p>
 
             {/* Quick guide */}
@@ -1678,7 +1674,7 @@ export const FlightGame: React.FC<FlightGameProps> = ({
         <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 no-game-input">
           <div className="bg-[#24130d] border border-amber-500/40 rounded-2xl p-6 text-center shadow-2xl max-w-sm w-full text-amber-50">
             <h3 className="text-xl font-bold mb-3 font-display text-amber-200">飛行已暫停</h3>
-            <p className="text-xs text-amber-100/70 mb-5">水面微波蕩漾，薩伏亞 S.21 隨時準備再度咆哮。</p>
+            <p className="text-xs text-amber-100/70 mb-5">水面微波蕩漾，海燕號 隨時準備再度咆哮。</p>
             <div className="flex gap-3">
               <button
                 onClick={handleTogglePause}
@@ -1697,20 +1693,20 @@ export const FlightGame: React.FC<FlightGameProps> = ({
         </div>
       )}
 
-      {/* Game Over Screen (Retro Ghibli Nostalgic Card) */}
+      {/* Game over screen */}
       {isGameOver && (
         <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/65 backdrop-blur-md p-4 no-game-input animate-fadeIn">
           <div className="relative max-w-md w-full bg-gradient-to-b from-[#fdf9f2] to-[#f4ebd9] border-4 border-[#b84332] rounded-2xl p-6 md:p-8 text-center shadow-2xl text-[#2b1f1d]">
-            {/* Porco Rosso Reaction Avatar */}
+            {/* Pilot reaction avatar */}
             <div className="flex justify-center -mt-2 mb-2">
               <div className="p-1.5 rounded-2xl bg-[#faedd9] border-2 border-[#b84332]/40 shadow-md">
-                <PorcoAvatar size={64} mood="injured" showBadge={false} />
+                <PilotAvatar size={64} mood="injured" showBadge={false} />
               </div>
             </div>
 
             <div className="inline-flex items-center gap-1.5 text-xs text-[#8c2a1e] font-bold tracking-widest uppercase mb-1">
               <span className="w-5 h-px bg-[#8c2a1e]" />
-              亞德里海的長風
+              珊瑚灣的長風
               <span className="w-5 h-px bg-[#8c2a1e]" />
             </div>
 

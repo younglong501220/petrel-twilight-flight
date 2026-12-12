@@ -1,5 +1,5 @@
 /**
- * Dynamic Weather & Time of Day System for Porco Rosso Adriatic Flight
+ * Dynamic weather & time of day system
  */
 
 export type WeatherType = 'sunset' | 'clearDay' | 'denseFog' | 'twilightNight';
@@ -27,7 +27,7 @@ export const WEATHER_PRESETS: Record<WeatherType, WeatherPreset> = {
   sunset: {
     id: 'sunset',
     name: '黃昏落霞',
-    subName: '經典亞德里海',
+    subName: '經典珊瑚灣',
     skyColor: 0xff8c52,
     fogDensity: 0.02,
     sunColor: 0xffeedd,
@@ -40,7 +40,7 @@ export const WEATHER_PRESETS: Record<WeatherType, WeatherPreset> = {
     cloudsOpacity: 0.45,
     particleColor: 0xffe066,
     badgeClass: 'text-amber-300 border-amber-500/40 bg-amber-950/40',
-    description: '夕陽將亞德里海染成醉人的橙紅熔金，能見度良好。',
+    description: '夕陽將珊瑚灣染成醉人的橙紅熔金，能見度良好。',
   },
   clearDay: {
     id: 'clearDay',

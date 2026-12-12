@@ -1,6 +1,6 @@
 {
-  "name": "紅豬：亞德里海的黃昏飛行",
-  "description": "致敬吉卜力經典動畫《紅豬》的 2.5D Three.js 飛行冒險遊戲，駕駛鮮紅的薩伏亞 S.21 飛行艇在亞德里海黃昏峽谷中穿梭巡航。",
+  "name": "海燕號：珊瑚灣的黃昏飛行",
+  "description": "原創 2.5D Three.js 飛行冒險遊戲，駕駛青綠色的「海燕號」飛行艇在珊瑚灣黃昏峽谷中穿梭巡航。",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

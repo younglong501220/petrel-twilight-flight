@@ -16,7 +16,7 @@ class SoundEngine {
 
   constructor() {
     // Check localStorage for mute preference
-    const savedMute = localStorage.getItem('porco_sound_muted');
+    const savedMute = (localStorage.getItem('petrel_sound_muted') ?? localStorage.getItem('porco_sound_muted'));
     this.isMuted = savedMute === 'true';
   }
 
@@ -36,7 +36,7 @@ class SoundEngine {
 
   public toggleMute(): boolean {
     this.isMuted = !this.isMuted;
-    localStorage.setItem('porco_sound_muted', String(this.isMuted));
+    localStorage.setItem('petrel_sound_muted', String(this.isMuted));
     if (this.isMuted) {
       this.stopEngine();
     } else {

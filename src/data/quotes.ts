@@ -4,55 +4,55 @@ export interface QuoteItem {
   source: string;
 }
 
-export const PORCO_QUOTES: QuoteItem[] = [
+export const PILOT_QUOTES: QuoteItem[] = [
   {
-    quote: "『不能飛的豬，就只是普通的豬而已。』",
-    speaker: "波爾哥·羅素 (Porco Rosso)",
-    source: "《紅豬》經典名言",
+    quote: "『風往哪裡吹不重要，重要的是你願不願意張開翅膀。』",
+    speaker: "海獺飛行員 奧托 (Otto)",
+    source: "珊瑚灣碼頭的閒聊",
   },
   {
-    quote: "『好人通常都死光了，只有豬活了下來。』",
-    speaker: "波爾哥·羅素 (Porco Rosso)",
-    source: "致敬一戰戰友的回憶",
+    quote: "『老飛機會嘎吱作響，那是它在告訴你：我還想再飛一次。』",
+    speaker: "海獺飛行員 奧托 (Otto)",
+    source: "海燕號的維修日誌",
   },
   {
-    quote: "『比起成為法西斯，我寧願當一隻自由的豬。』",
-    speaker: "波爾哥·羅素 (Porco Rosso)",
-    source: "亞德里海的孤高浪漫",
+    quote: "『賞金是其次，能在雲上看一次日落，這趟就值了。』",
+    speaker: "海獺飛行員 奧托 (Otto)",
+    source: "黃昏巡航",
   },
   {
-    quote: "『亞德里亞海的黃昏，不管看過幾千次，永遠都那麼令人屏息。』",
-    speaker: "吉娜夫人 (Madame Gina)",
-    source: "亞德里安諾酒店花園",
+    quote: "『燈塔的光會一直亮著，等你從雲的另一邊回來。』",
+    speaker: "燈塔守護人 米蕾 (Mire)",
+    source: "珊瑚灣燈塔",
   },
   {
-    quote: "『只要這顆心臟還在跳動，義大利的引擎就不會熄火！』",
-    speaker: "菲奧·保可洛 (Fio Piccolo)",
-    source: "保可洛飛機製造廠",
+    quote: "『螺絲我都鎖緊了，剩下的就交給你的膽量吧！』",
+    speaker: "少女技師 小荳 (Dou)",
+    source: "浮標船塢工坊",
   },
   {
-    quote: "『飛行員唯一的尊嚴，就是握緊操縱桿、將機首迎向落日的瞬間。』",
-    speaker: "波爾哥·羅素 (Porco Rosso)",
-    source: "黃昏的雲之平原",
+    quote: "『飛得慢一點也沒關係，海會等你，天空也會。』",
+    speaker: "海獺飛行員 奧托 (Otto)",
+    source: "雲海上的午睡",
   },
 ];
 
 export function getRankTitle(distance: number): { title: string; badge: string; color: string } {
   if (distance >= 280) {
     return {
-      title: "天空傳奇 · 孤高波爾哥",
+      title: "天空傳奇 · 雲海之獺",
       badge: "S級 傳奇飛行家",
       color: "text-amber-300 border-amber-400/40 bg-amber-950/30",
     };
   } else if (distance >= 180) {
     return {
-      title: "空賊聞風喪膽的紅色王牌",
+      title: "海盜聞風喪膽的綠色王牌",
       badge: "A級 王牌獵人",
       color: "text-red-300 border-red-400/40 bg-red-950/30",
     };
   } else if (distance >= 100) {
     return {
-      title: "孤高的亞德里海賞金獵人",
+      title: "珊瑚灣的獨行賞金獵人",
       badge: "B級 資深飛行員",
       color: "text-orange-300 border-orange-400/40 bg-orange-950/30",
     };
@@ -64,7 +64,7 @@ export function getRankTitle(distance: number): { title: string; badge: string; 
     };
   }
   return {
-    title: "初試啼聲的亞德里海水手",
+    title: "初試啼聲的珊瑚灣水手",
     badge: "D級 見習學徒",
     color: "text-stone-300 border-stone-400/40 bg-stone-900/30",
   };

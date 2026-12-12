@@ -6,7 +6,7 @@ import {
   savePilotProfile 
 } from '../data/skills';
 import { soundEngine } from '../services/soundEngine';
-import { PorcoAvatar } from './PorcoAvatar';
+import { PilotAvatar } from './PilotAvatar';
 import { 
   X, 
   Zap, 
@@ -78,7 +78,7 @@ export const PilotSkillsModal: React.FC<PilotSkillsModalProps> = ({
                 飛行員技能與機體改裝
               </h2>
               <p className="text-xs text-amber-300/70">
-                保可洛工房（Piccolo S.P.A.）專屬航太工程升級
+                小荳的浮標船塢工坊 專屬改裝升級
               </p>
             </div>
           </div>
@@ -95,7 +95,7 @@ export const PilotSkillsModal: React.FC<PilotSkillsModalProps> = ({
         <div className="bg-[#1b0b06]/90 border border-amber-800/50 rounded-xl p-4 my-4 flex items-center justify-between">
           <div className="flex items-center gap-3.5">
             <div className="relative p-1 rounded-xl bg-gradient-to-br from-[#4a2215] to-[#1a0a05] border border-amber-400/40 shadow-md">
-              <PorcoAvatar size={50} mood="normal" showBadge={false} />
+              <PilotAvatar size={50} mood="normal" showBadge={false} />
               <span className="absolute -bottom-1 -right-1 bg-red-700 text-white font-mono font-bold text-[9px] px-1.5 py-0.2 rounded-full border border-amber-300">
                 Lv.{profile.level}
               </span>
@@ -192,7 +192,7 @@ export const PilotSkillsModal: React.FC<PilotSkillsModalProps> = ({
 
         {/* Footer tip */}
         <div className="flex items-center justify-between pt-3 border-t border-amber-900/40 text-xs text-amber-300/70">
-          <span>提示：完成長途巡航或收集空賊金幣可獲取經驗值並升級獲得改裝點數。</span>
+          <span>提示：完成長途巡航或收集海盜金幣可獲取經驗值並升級獲得改裝點數。</span>
           <button
             onClick={onClose}
             className="py-1.5 px-4 rounded-lg bg-amber-700 hover:bg-amber-600 text-white text-xs font-semibold tracking-wider transition-colors ml-4 shrink-0"
